@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "first-fabric-mod",
+	"version": "${version}",
+	"name": "First fabric mod",
+	"description": "Damn that's magical",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "MIT",
+	"icon": "assets/first-fabric-mod/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.lauritz.firstfabricmod.FirstFabricMod"
+		],
+		"client": [
+			"net.lauritz.firstfabricmod.FirstFabricModClient"
+		],
+		"fabric-datagen": [
+			"net.lauritz.firstfabricmod.FirstFabricModDataGenerator"
+		]
+	},
+	"mixins": [
+		"first-fabric-mod.mixins.json",
+		{
+			"config": "first-fabric-mod.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.8",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}
